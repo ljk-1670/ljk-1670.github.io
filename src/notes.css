@@ -1,0 +1,11 @@
+.filters { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:28px }
+.filters button {
+  background:white; color:var(--teal); border:1px solid var(--teal);
+  border-radius:24px; padding:6px 16px; min-height:44px; font:inherit; cursor:pointer;
+}
+.filters button[aria-pressed=true] { background:var(--teal); color:white; font-weight:bold }
+.filters span { margin-left:auto; color:#494e4d }
+.notes summary { color:var(--teal); cursor:pointer; margin-top:12px; line-height:44px }
+.notes :focus-visible { outline:3px solid var(--teal); outline-offset:3px }
+.notes article:only-child { grid-column:1 / -1 }
+.notes article:only-child p { max-width:70ch }
