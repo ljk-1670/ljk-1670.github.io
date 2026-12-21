@@ -24,7 +24,7 @@ export function Orbit(props) {
     <div class="controls">
       <small><Globe/> {ready()?'DRAG TO ROTATE':'CLOUD SYSTEM'}</small>
       <Show when={ready()}>
-        <button class="morph" aria-label="입자 고리 모드" aria-pressed={ring()} onClick={()=>{setRing(v=>!v);engine.schedule()}}>{ring()?'구체로':'고리로'}</button>
+        <button class="morph" classList={{selected:ring()}} onClick={()=>{setRing(v=>!v);engine.schedule()}}>{ring()?'구체로':'고리로'}</button>
         <button aria-label="입자 45도 회전" onClick={()=>engine.rotate(Math.PI/4)}><RotateCw/></button>
       </Show>
       <button aria-label={props.paused()?'모션 재생':'모션 일시정지'} onClick={()=>{props.toggle();engine?.schedule()}}>
