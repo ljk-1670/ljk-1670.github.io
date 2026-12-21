@@ -8,7 +8,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "solid-js": "^1.9.21"
+    "lucide-solid": "^1.94.0",
+    "solid-js": "^1.9.21",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "vite": "^7.3.8",

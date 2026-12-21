@@ -1,6 +1,8 @@
 import { createSignal, For, onCleanup, onMount } from 'solid-js';
 import { render } from 'solid-js/web';
-import { Processor } from './Processor';
+import { Orbit, Stack, Preview, nodeIcons } from './Visuals';
+import { Dynamic } from 'solid-js/web';
+import { Sun, Moon, ArrowDownRight, ArrowUpRight, SquareTerminal } from 'lucide-solid';
 
 const github = 'https://github.com/ljk-1670';
 const repo = github + '/ljk-1670.github.io';
@@ -38,14 +40,14 @@ function Header() {
     onCleanup(() => window.removeEventListener('scroll',track));
   });
   return <header><div class="bar">
-    <a class="brand" href="#top"><b aria-hidden="true">❯_</b> 이준경</a>
+    <a class="brand" href="#top"><b aria-hidden="true"><SquareTerminal/></b> 이준경</a>
     <nav aria-label="페이지 메뉴"><For each={links}>{([id,name]) =>
       <a href={'#'+id} aria-current={active()===id?'location':undefined}>{name}</a>
     }</For></nav>
     <button class="mode" aria-label={light()?'다크 모드로 변경':'라이트 모드로 변경'}
       onClick={() => { theme(!light()); localStorage.setItem('theme',light()?'light':'dark'); }}>
-      {light()?'☾':'☼'}</button>
-    <a href={github}>GitHub ↗</a>
+      {light()?<Moon/>:<Sun/>}</button>
+    <a href={github}>GitHub <ArrowUpRight/></a>
   </div></header>;
 }
 
@@ -71,7 +73,7 @@ function Lab() {
           <small>SIMULATION / {test()?'변경 후':'기본 구성'}</small>
           <div class="nodes" classList={{linear:index()===2}}>
             <For each={test()?current().changed:current().nodes}>{(node,i)=>
-              <span classList={{down:test() && index()===0 && i()===1}}>{node}</span>
+              <span classList={{down:test() && index()===0 && i()===1}}><Dynamic component={nodeIcons[index()][i()]}/>{node}</span>
             }</For>
           </div>
         </div>
@@ -81,32 +83,43 @@ function Lab() {
 }
 
 function App() {
+  const [paused,setPaused] = createSignal(matchMedia('(prefers-reduced-motion: reduce)').matches);
+  onMount(() => {
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting) {
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
+      }
+    }));
+    document.querySelectorAll('#lab, #work, article').forEach(item=>observer.observe(item));
+    onCleanup(()=>observer.disconnect());
+  });
   return <>
     <a href="#main" class="skip">본문 바로가기</a>
     <Header/>
-    <main id="main">
+    <main id="main" classList={{paused:paused()}}>
       <section class="hero" aria-label="소개">
         <div>
-          <small><i/> JUNIOR ENGINEER</small>
-          <h1 lang="en">Cloud &amp;<br/><em>DevOps</em><br/>Engineer<span>.</span></h1>
+          <small><i/> AWS  /  JUNIOR ENGINEER</small>
+          <h1 lang="en">Cloud <strong>&amp;</strong><br/><em>DevOps</em><br/>Engineer<span>.</span></h1>
           <p>안녕하세요, 주니어 개발자 이준경입니다.<br/>AWS에서 서비스 장애에 대비하는 방법과<br/>코드로 배포를 자동화하는 과정을 공부합니다.</p>
           <div class="buttons display-flex flex-wrap">
-            <a class="action filled" href="#lab">인프라 실습하기 ↓</a>
+            <a class="action filled" href="#lab">인프라 실습하기 <ArrowDownRight/></a>
             <a class="action" href="#work">프로젝트 보기</a>
           </div>
         </div>
-        <Processor/>
+        <Orbit paused={paused} toggle={()=>setPaused(v=>!v)}/>
       </section>
-      <Lab/>
+      <Stack/><Lab/>
       <section id="work">
         <small>02 / PROJECTS</small>
         <h2>코드와 설계 기록</h2>
         <div class="cards">
-          <article><small>01 / CI · CD</small><h3>포트폴리오 자동 배포</h3>
+          <article><Preview/><small>01 / CI · CD</small><h3>포트폴리오 자동 배포</h3>
             <p>main에 코드를 올리면 GitHub Actions가 Solid 앱을 Vite로 빌드하고 dist 폴더를 Pages에 배포합니다.</p>
             <a href={repo+'/blob/main/.github/workflows/dist.yml'}>dist.yml 보기 ↗</a>
             <a href={repo+'/actions/workflows/dist.yml'}>배포 기록 ↗</a></article>
-          <article><small>02 / AWS</small><h3>주문 서비스 확장 설계</h3>
+          <article><Preview aws/><small>02 / AWS</small><h3>주문 서비스 확장 설계</h3>
             <p>EC2와 RDS를 기본으로 두고 조회량과 주문량이 늘어날 때 읽기 복제본과 메시지 대기열을 어디에 둘지 설계했습니다.</p>
             <a href="#lab">구성 변경 실습 ↑</a></article>
         </div>

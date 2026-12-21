@@ -72,3 +72,87 @@ footer { justify-content:space-between; padding:30px 0; color:var(--muted) }
   .tabs { font-size:.94rem }
   .nodes { font-size:.9rem }
 }
+
+/* Orbital stage and controls */
+:root { --bg:#060909; --card:#0d1212 }
+body { background-image:radial-gradient(ellipse at 74% 16%,#0bcaa411,transparent 35%) }
+header { background:color-mix(in srgb,var(--bg) 85%,transparent); backdrop-filter:blur(22px) }
+.bar svg,.controls svg,.action svg,.nodes svg { width:19px; height:19px }
+.bar .brand svg { width:28px; height:28px; vertical-align:middle }
+.bar a,.action,.nodes span { gap:8px }
+.hero { grid-template-columns: .84fr 1.16fr; gap:0; padding:clamp(38px,4.5vw,78px) 0; border:0 }
+.hero strong { font-weight:400; color:var(--muted) }
+.hero em {
+  display:inline-block; padding-right:.09em; margin-right:-.09em;
+  background:linear-gradient(105deg,var(--mint) 20%,var(--ink) 47%,var(--mint) 66%);
+  background-size:260% 100%; background-clip:text; color:transparent;
+  animation:shine 6s ease-in-out infinite alternate;
+}
+.orbit { min-width:0; position:relative }
+.stage { aspect-ratio: 6 / 5.1; display:grid; place-items:center; position:relative;
+  background:radial-gradient(circle,#05f6be27 12%,transparent 62%) }
+.stage canvas { width:100%; height:100%; position:absolute; inset:0; cursor:grab; touch-action:pan-y; mask-image:radial-gradient(ellipse,#000 66%,transparent 99%) }
+.stage canvas:active { cursor:grabbing }
+.stage figure { width:82% }
+.stage figcaption { display:none }
+.controls,.controls small,.stack,.stack span { display:flex; align-items:center }
+.controls { justify-content:center; gap:8px; margin-top:-12px; position:relative }
+.controls small { gap:10px; color:var(--muted); margin-right:10px; font-size:.73rem }
+.controls button { width:44px; justify-content:center; border-radius:50%; border:1px solid var(--line); background:var(--card) }
+.controls button:hover { border-color:var(--mint); transform:rotate(12deg) }
+.stack { justify-content:space-between; border-block:1px solid var(--line); padding:26px 0; color:var(--muted); gap:16px; flex-wrap:wrap }
+.stack span { gap:10px; font:bold 1.08rem Arial,sans-serif; letter-spacing:-.03em }
+.stack svg { color:var(--mint) }
+.stack span:nth-child(even) svg { color:var(--orange) }
+.nodes span { display:flex; align-items:center; justify-content:center }
+.nodes svg { flex-shrink:0 }
+.diagram { background-image:radial-gradient(var(--line) .9px,transparent 1px); background-size:15px 15px }
+.panel,article { box-shadow:inset 0 1px #ffffff10; overflow:hidden }
+article { --pad:clamp(18px,3vw,38px); transition:transform .4s,border-color .4s }
+article:hover { transform:translateY(-6px); border-color:var(--mint) }
+.preview { --accent:#62ffdc; position:relative; display:flex; justify-content:space-between; align-items:center;
+  height:175px; margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 26px; padding:0 12%;
+  color:var(--accent); border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 15%,transparent),transparent 75%),
+  repeating-linear-gradient(135deg,#ffffff08 0 1px,transparent 1px 13px),#070d0c }
+.amber { --accent:#ff994f }
+.preview>svg { position:absolute; inset:0; width:100%; height:100%; stroke:currentColor; fill:none; stroke-opacity:.38 }
+.preview .flow { stroke-opacity:1; stroke-width:3; stroke-dasharray:17 80; animation:trace 3s linear infinite }
+.preview div { z-index:1; width:clamp(44px,6vw,68px); aspect-ratio:1; display:grid; place-items:center; background:#121717; border:1px solid; border-radius:16px; box-shadow:0 0 23px color-mix(in srgb,var(--accent) 21%,transparent),0 6px #232827 }
+.preview div:nth-child(3) { transform:translateY(-36px) scale(1.12) }
+.preview div svg { width:52%; height:52% }
+.action,button,nav a { transition:color .25s,background .25s,transform .25s,box-shadow .25s }
+.action:hover { transform:translateY(-3px); box-shadow:0 6px 28px #3ce8b82b }
+.filled { box-shadow:0 0 28px #3ce8b81e }
+@keyframes trace { to { stroke-dashoffset:-194 } }
+@keyframes shine { to { background-position:100% 0 } }
+@keyframes enter { from { opacity:0; transform:translateY(22px); filter:blur(7px) } }
+@keyframes expand { from { opacity:0; transform:scale(.85) } }
+.appear,.hero>div:first-child>* { animation:enter .72s cubic-bezier(.22,.68,.2,1) backwards }
+.hero h1 { animation-delay:.08s }
+.hero p { animation-delay:.16s }
+.hero .buttons { animation-delay:.24s }
+.nodes span { animation:expand .45s backwards }
+.nodes span:nth-child(2) { animation-delay:.1s }
+.nodes span:nth-child(3) { animation-delay:.2s }
+.paused *, .paused .appear { animation:none!important; transition:none!important }
+@media(prefers-reduced-motion:no-preference) {
+  html:has(main:not(.paused)) { scroll-behavior:smooth }
+}
+@media(max-width:760px) {
+  .hero { grid-template-columns:1fr; gap:12px }
+  .stage { margin-inline:-4%; }
+  .stack { display:grid; grid-template-columns:repeat(3,1fr) }
+  .stack span { font-size:.85rem; gap:5px }
+  .stack svg { width:18px; flex-shrink:0 }
+  .nodes span { gap:3px; font-size:.81rem }
+  .nodes svg { width:14px }
+  .controls { margin-top:0 }
+}
+.controls .morph { width:auto; padding:0 14px; font-size:.9rem; border-radius:24px }
+.controls .morph[aria-pressed=true] { border-color:var(--mint); color:var(--mint) }
+@media(max-width:430px) {
+  .controls { flex-wrap:wrap }
+  .controls small { width:100%; justify-content:center; margin:0 }
+}
+@media(forced-colors:active) { .hero em { color:CanvasText } }
